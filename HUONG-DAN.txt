@@ -1,9 +1,23 @@
-CÁCH ĐƯA LÊN GITHUB (dùng điện thoại hoặc máy tính)
-1. Tạo tài khoản github.com, bấm New repository, đặt tên (ví dụ: dutoan), chọn Public.
-2. Bấm "uploading an existing file", kéo thả TẤT CẢ file trong thư mục này (index.html, gia.js, sw.js, manifest.webmanifest, 3 file icon), bấm Commit.
-3. Vào Settings > Pages > Source: "Deploy from a branch" > Branch: main, thư mục / (root) > Save.
-4. Sau 1-2 phút có địa chỉ dạng https://tenban.github.io/dutoan/ . Gửi địa chỉ này cho khách.
-5. Khách mở trên điện thoại: Android (Chrome) chọn "Cài đặt ứng dụng"; iPhone (Safari) bấm Chia sẻ > "Thêm vào MH chính". Mở từ màn hình chính sẽ không có thanh địa chỉ và chạy được khi mất mạng.
+DỰ TOÁN XÂY NHÀ - BẢN 2
 
-CẬP NHẬT GIÁ
-Mở phần mềm > mục "Đơn giá": nhập tên, số Zalo cửa hàng và sửa giá > "Tải file gia.js" > tải file đó lên GitHub ghi đè file cũ.
+A. ĐƯA LÊN GITHUB (làm được trên điện thoại)
+1. Vào github.com, tạo repository mới (ví dụ: dutoan), chọn Public.
+2. Bấm "uploading an existing file", kéo thả TẤT CẢ file trong thư mục này (index.html, app.js, engine.js, gia.js, sw.js, manifest.webmanifest, 3 file icon-*.png). Bấm Commit.
+3. Settings > Pages > Source: "Deploy from a branch" > Branch: main, thư mục / (root) > Save.
+4. Sau 1-2 phút có địa chỉ https://tenban.github.io/dutoan/ . Gửi địa chỉ này cho khách.
+5. Khách mở bằng điện thoại: Android (Chrome) bấm "Cài vào màn hình chính"; iPhone (Safari) bấm Chia sẻ > "Thêm vào MH chính". Mở từ màn hình chính thì không có thanh địa chỉ và dùng được khi mất mạng (lần đầu cần có mạng để tải).
+
+B. KHÁCH DÙNG
+Chọn mẫu nhà > sửa kích thước, số phòng, mái, đất, móng > con số dự kiến hiện ngay ở thanh dưới > bấm "Xem chi tiết".
+
+C. CỬA HÀNG, KỸ SƯ DÙNG
+Cuối trang bấm "Dành cho cửa hàng, kỹ sư" sẽ có thêm:
+- Kết cấu: chỉnh kích thước cột, dầm, móng, thép; xem thống kê bê tông, cốp pha, thép theo từng cấu kiện.
+- Đơn giá: nhập tên, số Zalo cửa hàng; sửa giá vật tư; chỉnh "hệ số hiệu chỉnh".
+- Đã lưu: lưu bản tính của khách, tải danh sách ra Excel để gọi lại.
+
+D. CẬP NHẬT GIÁ CHO MỌI KHÁCH
+Chế độ cửa hàng > Đơn giá > sửa xong bấm "Tải file gia.js" > tải file đó lên GitHub ghi đè file gia.js cũ. Giá bạn sửa trên máy chỉ lưu ở máy đó cho đến khi làm bước này.
+
+E. HIỆU CHỈNH CHO SÁT THỰC TẾ
+Lấy một công trình thật đã biết khối lượng, nhập vào phần mềm, so với thực tế. Chênh bao nhiêu thì chỉnh "hệ số hiệu chỉnh" (thép, bê tông, gạch xây, nhân công), rồi tải lại gia.js. Hệ số áp dụng cho mọi khách.

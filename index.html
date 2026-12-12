@@ -12,409 +12,105 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--g:#0f5c4d;--g2:#e7f1ee;--o:#c4601d;--t:#1d2523;--m:#66736f;--line:#dbe3e0;--bg:#f4f6f5}
+:root{--g:#0f5c4d;--g2:#e7f1ee;--o:#c4601d;--t:#1d2523;--m:#5d6a66;--line:#d6dfdc;--bg:#f3f5f4;--bad:#b3261e;--warn:#9a6700;--ok:#1b7a3d}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);padding-bottom:84px}
-header{background:var(--g);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
-header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;opacity:.85}
-nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav button{flex:1;border:0;background:none;padding:12px 4px;font:inherit;font-size:14px;color:var(--m);border-bottom:3px solid transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+header{background:var(--g);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header>div{flex:1;min-width:0}
+header h1{margin:0;font-size:21px;line-height:1.2}header p{margin:2px 0 0;font-size:14px;opacity:.9}
+#hCall{display:none;background:#fff;color:var(--g);font-weight:700;text-decoration:none;padding:9px 14px;border-radius:22px;font-size:15px;white-space:nowrap}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{flex:1;min-width:84px;border:0;background:none;padding:13px 6px;font:inherit;font-size:15px;color:var(--m);border-bottom:3px solid transparent;white-space:nowrap}
 nav button.on{color:var(--g);font-weight:700;border-color:var(--g)}
-main{max-width:760px;margin:0 auto;padding:12px}
-.tab{display:none}.tab.on{display:block}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-h2{font-size:16px;margin:0 0 10px;color:var(--g)}
+main{max-width:780px;margin:0 auto;padding:12px}
+.page{display:none}.page.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px;color:var(--g)}
+h3{font-size:15px;margin:14px 0 6px;color:var(--m)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:13px;color:var(--m)}
-input,select{width:100%;margin-top:3px;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--t)}
 .full{grid-column:1/-1}
-.btn{border:0;border-radius:10px;padding:13px 16px;font:inherit;font-weight:700;background:var(--g);color:#fff}
+label.f{display:block;font-size:14px;color:var(--m)}
+input,select{width:100%;margin-top:3px;padding:11px 10px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--t);min-height:46px}
+input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #7ab8aa;outline-offset:1px}
+.lbl{font-size:14px;color:var(--m);margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:10px 14px;font:inherit;font-size:16px;color:var(--t);min-height:44px}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+.pre{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:0 -2px}
+.pre button{flex:0 0 150px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit}
+.pre button b{display:block;font-size:15px;color:var(--g)}.pre button span{font-size:13px;color:var(--m)}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.stp:last-child{border:0}
+.stp>div{display:flex;align-items:center;gap:6px}
+.stp button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--g);background:var(--g2);color:var(--g);font-size:26px;line-height:1;font-weight:700}
+.stp b{min-width:34px;text-align:center;font-size:20px}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;background:var(--g);color:#fff;min-height:48px}
 .btn.alt{background:var(--g2);color:var(--g)}
+.btn.zalo{background:#0068ff}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:15px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:6}
-.bar .btn{display:block;width:100%;max-width:736px;margin:0 auto;background:var(--o)}
-.hint{font-size:13px;color:var(--m);margin:6px 0 0}
-.total{background:var(--g);color:#fff;border-radius:12px;padding:16px;margin-bottom:12px;text-align:center}
-.total b{display:block;font-size:30px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.bar>div{max-width:756px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .live{flex:1;line-height:1.2}.bar .live b{font-size:22px;color:var(--g)}.bar .live small{display:block;color:var(--m);font-size:13px}
+.bar .btn{background:var(--o);white-space:nowrap}
+.hint{font-size:14px;color:var(--m);margin:6px 0 0}
+.total{background:var(--g);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px;text-align:center}
+.total b{display:block;font-size:34px;line-height:1.2}
+.total small{opacity:.9}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 6px;background:#fff}
+.split i{display:block}.sp1{background:#e8b04a}.sp2{background:#6fb3a3}.sp3{background:#bcc7c3}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#fff}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 td:first-child,th:first-child{text-align:left}
-th{font-size:12px;color:var(--m);font-weight:600}
-td small{display:block;color:var(--m)}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-summary{padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+th{font-size:13px;color:var(--m);font-weight:600}
+td small{display:block;color:var(--m);font-size:13px}
+.scroll{overflow-x:auto}.scroll table{min-width:560px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{padding:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style-position:inside}
 details>div{padding:0 12px 10px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row .btn{flex:1}
-.price{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:6px;font-size:14px}
+.adv{padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:15px;border-left:5px solid}
+.adv.bad{background:#fdecea;border-color:var(--bad)}.adv.warn{background:#fff6e0;border-color:#d99a00}.adv.info{background:#eaf2fb;border-color:#4a86c5}.adv.ok{background:#e8f5ec;border-color:var(--ok)}
+.stage{margin-bottom:12px}.stage .r{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.stage .bar2{height:8px;background:var(--g2);border-radius:4px;margin:4px 0}.stage .bar2 i{display:block;height:100%;background:var(--g);border-radius:4px}
+.up{color:var(--bad);font-weight:600}.dn{color:var(--ok);font-weight:600}
+.price{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;margin-bottom:6px;font-size:15px}
 .price input{margin:0;text-align:right}
-#shop{display:none}
+.sv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sv:last-child{border:0}.sv div{min-width:0}.sv small{display:block;color:var(--m)}
+footer{max-width:780px;margin:0 auto;padding:4px 16px 16px;font-size:14px;color:var(--m);text-align:center}
+footer a,footer button{color:var(--g);background:none;border:0;font:inherit;text-decoration:underline;padding:6px}
+.note{font-size:13px;color:var(--m);margin-top:10px}
+#shopHead{display:none}
 @media print{
- nav,.bar,.row,header,#t0,#t1,#t2{display:none!important}
- body{background:#fff;padding:0;font-size:12px}#t3{display:block!important}
- #shop{display:block;margin-bottom:8px}
- .total{color:#000;background:#fff;border:2px solid #000}
- details{break-inside:auto;border:0}
+ nav,.bar,.btns,header,footer,.page:not(#p-kq),.noprint{display:none!important}
+ #p-kq{display:block!important}body{background:#fff;padding:0;font-size:12px}
+ #shopHead{display:block;margin-bottom:8px}
+ .total{background:#fff;color:#000;border:2px solid #000}.leg{color:#000}
+ details{border:0;break-inside:auto}summary{padding:6px 0}
+ .card{break-inside:avoid;border-color:#999}
 }
 </style>
 </head>
 <body>
-<header><h1 id="hName">Dự Toán Xây Nhà</h1><p id="hSub">Tư vấn miễn phí – ước tính vật tư và chi phí</p></header>
-<nav id="nav">
-<button class="on" data-t="0">Nhà của bạn</button><button data-t="1">Kết cấu</button><button data-t="2">Đơn giá</button><button data-t="3">Kết quả</button>
-</nav>
+<header><div><h1 id="hName">Dự Toán Xây Nhà</h1><p id="hSub">Tư vấn miễn phí: ước tính vật tư và chi phí</p></div><a id="hCall" href="#">Gọi</a></header>
+<nav id="nav" role="tablist"></nav>
 <main>
-
-<section class="tab on" id="t0">
-<div class="card"><h2>Khách hàng</h2><div class="grid">
-<label>Tên chủ nhà<input id="khach" placeholder="Anh/chị..."></label>
-<label>Địa chỉ xây<input id="diachi"></label></div></div>
-
-<div class="card"><h2>1. Kích thước nhà</h2><div class="grid">
-<label>Chiều ngang (m)<input id="W" type="number" inputmode="decimal" step="0.1" min="3" max="20" value="5"></label>
-<label>Chiều dài nhà (m)<input id="L" type="number" inputmode="decimal" step="0.1" min="4" max="40" value="16"></label>
-<label>Hiên trước (m)<input id="hien" type="number" inputmode="decimal" step="0.1" min="0" max="5" value="1.5"></label>
-<label>Chiều cao tường (m)<input id="H" type="number" inputmode="decimal" step="0.1" min="2.7" max="5" value="3.6"></label>
-<label class="full">Số tầng<select id="tang"><option value="1">1 trệt</option><option value="1.5">1 trệt + gác lửng đúc</option><option value="2">1 trệt + 1 lầu</option></select></label>
-</div><p class="hint" id="dt"></p></div>
-
-<div class="card"><h2>2. Số phòng (cả nhà)</h2><div class="grid">
-<label>Phòng khách<input id="pk" type="number" min="0" max="3" value="1"></label>
-<label>Phòng ngủ<input id="pn" type="number" min="0" max="10" value="2"></label>
-<label>Bếp + ăn<input id="pb" type="number" min="0" max="2" value="1"></label>
-<label>Phòng thờ<input id="pt" type="number" min="0" max="2" value="0"></label>
-<label>Nhà vệ sinh<input id="wc" type="number" min="0" max="6" value="1"></label>
-</div></div>
-
-<div class="card"><h2>3. Kiểu nhà, mái, móng</h2><div class="grid">
-<label class="full">Kiểu nhà<select id="kieu">
-<option value="ong">Nhà cấp 4 mái tôn (2 mái)</option>
-<option value="thai">Nhà mái Thái</option>
-<option value="nhat">Nhà mái Nhật</option>
-<option value="hop">Nhà hộp (mái tôn giấu sau tường)</option>
-<option value="bang">Nhà mái bằng đúc bê tông</option></select></label>
-<label class="full">Vật liệu lợp mái<select id="mai">
-<option value="ton">Tôn</option><option value="ngoi">Ngói (khung thép)</option><option value="btngoi">Đúc bê tông dán ngói</option><option value="bt">Đúc bê tông phẳng</option></select></label>
-<label class="full">Loại móng<select id="mong">
-<option value="don">Móng đơn (đất tốt)</option><option value="cu">Móng đơn + cừ tràm (đất yếu, ẩm)</option><option value="bang">Móng băng</option><option value="coc">Móng cọc bê tông (đất rất yếu)</option></select></label>
-<label>Nền đất<select id="dat"><option value="tot">Cứng</option><option value="yeu">Yếu / ruộng, ao</option></select></label>
-<label>Tôn nền cao (m)<input id="nen" type="number" inputmode="decimal" step="0.05" min="0" max="2" value="0.45"></label>
-</div></div>
-
-<div class="card"><h2>4. Hoàn thiện</h2><div class="grid">
-<label>Tường bao<select id="tuong"><option value="10">Tường 10</option><option value="20">Tường 20</option></select></label>
-<label>Gạch nền<select id="gach"><option value="g60">60×60</option><option value="g80">80×80</option><option value="g50">50×50</option></select></label>
-<label>La phông<select id="tran"><option value="tc">Thạch cao</option><option value="pvc">Nhựa PVC</option><option value="no">Không làm</option></select></label>
-<label>Sơn tường<select id="son"><option value="ba">Bả + sơn</option><option value="son">Sơn không bả</option><option value="no">Không sơn</option></select></label>
-<label>Cửa<select id="cua"><option value="nhom">Nhôm kính</option><option value="sat">Sắt kính</option><option value="go">Gỗ</option></select></label>
-<label>Mức trang bị<select id="muc"><option value="0.85">Tiết kiệm</option><option value="1" selected>Trung bình</option><option value="1.35">Khá</option></select></label>
-</div><p class="hint">"Mức trang bị" làm thay đổi đơn giá gạch, sơn, cửa, thiết bị điện và vệ sinh.</p></div>
-</section>
-
-<section class="tab" id="t1">
-<div class="card"><h2>Thông số kết cấu (dành cho kỹ sư)</h2>
-<p class="hint" style="margin:0 0 10px">Để trống = dùng giá trị tự động (chữ mờ). Đây là thông số sơ bộ để tính khối lượng, không thay cho tính toán thiết kế.</p>
-<div class="grid">
-<label class="full">Hệ kết cấu<select id="kc"><option value="khung">Khung bê tông cốt thép</option><option value="tuong">Tường chịu lực + trụ, giằng</option></select></label>
-<label>Mác bê tông<select id="mac"><option value="200">M200</option><option value="250">M250</option></select></label>
-<label>Hao hụt thép (%)<input id="hh" type="number" min="0" max="20" value="7"></label>
-</div></div>
-<div id="adv"></div>
-<button class="btn alt" id="rsKC">Trả về tự động</button>
-</section>
-
-<section class="tab" id="t2">
-<div class="card"><h2>Thông tin cửa hàng</h2><div class="grid">
-<label class="full">Tên cửa hàng<input id="sTen"></label>
-<label>Điện thoại / Zalo<input id="sDt"></label><label>Địa chỉ<input id="sDc"></label></div></div>
-<div class="card"><h2>Đơn giá (đồng)</h2><p class="hint" style="margin:0 0 10px">Giá mặc định chỉ để tham khảo. Hãy sửa theo giá cửa hàng và địa phương.</p><div id="prices"></div></div>
-<div class="row"><button class="btn" id="xuat">Tải file gia.js</button><button class="btn alt" id="rsGia">Giá mặc định</button></div>
-<p class="hint">Giá bạn sửa chỉ lưu trên máy này. Muốn khách thấy giá mới: bấm "Tải file gia.js" rồi tải file đó lên GitHub, ghi đè file cũ.</p>
-</section>
-
-<section class="tab" id="t3"><div id="shop"></div><div id="kq"><div class="card">Bấm <b>CHẠY DỰ TOÁN</b> ở dưới để xem kết quả.</div></div></section>
+ <section class="page on" id="p-form"></section>
+ <section class="page" id="p-kq"><div id="shopHead"></div><div id="kq"></div></section>
+ <section class="page" id="p-kc"></section>
+ <section class="page" id="p-gia"></section>
+ <section class="page" id="p-luu"></section>
 </main>
-<div class="bar"><button class="btn" id="run">CHẠY DỰ TOÁN</button></div>
-
+<footer>
+ <div id="instHint"></div>
+ <button id="modeBtn" type="button"></button>
+</footer>
+<div class="bar"><div><div class="live"><small>Dự kiến khoảng</small><b id="liveTotal">…</b><small id="liveSub"></small></div><button class="btn" id="run" type="button">Xem chi tiết</button></div></div>
 <script src="gia.js"></script>
-<script>
-"use strict";
-const $=id=>document.getElementById(id);
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-/* ====== ĐƠN GIÁ MẶC ĐỊNH: khóa: [tên, đơn vị, giá, nhân theo mức trang bị] ====== */
-const P={
-xm:["Xi măng PCB40","bao 50kg",90000],cv:["Cát vàng (bê tông)","m³",500000],cx:["Cát xây tô","m³",400000],cl:["Cát san lấp","m³",300000],
-d12:["Đá 1×2","m³",450000],d46:["Đá 4×6","m³",380000],go:["Gạch ống 8×8×18","viên",1300],gt:["Gạch thẻ 4×8×18","viên",1300],
-t6:["Thép Ø6","kg",15500],t8:["Thép Ø8","kg",15500],t10:["Thép Ø10","cây 11,7m",105000],t12:["Thép Ø12","cây 11,7m",150000],t14:["Thép Ø14","cây 11,7m",205000],t16:["Thép Ø16","cây 11,7m",268000],t18:["Thép Ø18","cây 11,7m",340000],
-kem:["Kẽm buộc","kg",25000],dinh:["Đinh các loại","kg",25000],copha:["Cốp pha (thuê, hao hụt)","m²",60000],cu:["Cừ tràm 4m","cây",35000],coc:["Cọc BTCT 200×200","m",190000],epcoc:["Công ép cọc","m",60000],dao:["Đào, đắp đất móng","m³",150000],
-ton:["Tôn lạnh màu","m²",135000],ngoi:["Ngói lợp","viên",17000],noc:["Ngói nóc","viên",30000],xg:["Đòn tay thép hộp mạ 40×80","cây 6m",190000],keo:["Kèo thép hộp mạ 50×100","cây 6m",300000],lito:["Li tô thép hộp mạ 25×25","cây 6m",75000],pk:["Úp nóc, diềm, máng xối","m",75000],vit:["Vít bắn mái","con",600],ct:["Chống thấm","kg",70000],
-g60:["Gạch lát 60×60","m²",170000,1],g80:["Gạch lát 80×80","m²",240000,1],g50:["Gạch lát 50×50","m²",125000,1],gwn:["Gạch nền WC chống trượt","m²",130000,1],gop:["Gạch ốp tường WC, bếp","m²",150000,1],keog:["Keo dán gạch","bao 25kg",160000],ron:["Keo chà ron","kg",25000],
-bot:["Bột trét tường","bao 40kg",320000,1],lot:["Sơn lót","thùng 18L",1300000,1],snt:["Sơn phủ trong nhà","thùng 18L",1200000,1],sng:["Sơn phủ ngoài trời","thùng 18L",2100000,1],
-tc:["La phông thạch cao (trọn công)","m²",175000],pvc:["La phông nhựa PVC (trọn công)","m²",140000],
-nhom:["Cửa nhôm kính","m²",1500000,1],sat:["Cửa sắt kính","m²",1300000,1],go_:["Cửa gỗ","m²",2600000,1],cwc:["Cửa WC nhôm","bộ",1300000,1],khungbv:["Khung sắt bảo vệ cửa sổ","m²",450000],
-den:["Bóng đèn LED","cái",80000,1],oc:["Ổ cắm đôi","cái",65000,1],cta:["Công tắc","cái",30000,1],mat:["Mặt + đế âm","bộ",20000],quat:["Quạt","cái",550000,1],cb:["CB (aptomat)","cái",110000,1],tu:["Tủ điện","cái",250000],
-d15:["Dây điện 1,5mm²","cuộn 100m",650000],d25:["Dây điện 2,5mm²","cuộn 100m",1050000],d60:["Dây điện 6mm² (nguồn)","m",25000],ong:["Ống luồn dây","m",6000],
-cau:["Bàn cầu","bộ",2200000,1],lava:["Lavabo + vòi","bộ",900000,1],sen:["Sen tắm","bộ",450000,1],xit:["Vòi xịt + vòi hồ","bộ",250000,1],guong:["Gương + kệ","bộ",300000,1],pheu:["Phễu thu sàn","cái",90000,1],chau:["Chậu rửa chén + vòi","bộ",1400000,1],bon:["Bồn nước inox 1000L","cái",3200000],
-p21:["Ống PVC Ø21","cây 4m",35000],p27:["Ống PVC Ø27","cây 4m",50000],p34:["Ống PVC Ø34","cây 4m",70000],p60:["Ống PVC Ø60","cây 4m",130000],p90:["Ống PVC Ø90","cây 4m",200000],p114:["Ống PVC Ø114","cây 4m",300000],phukien:["Co, tê, van, keo dán","bộ/WC",600000],
-nc:["Nhân công xây dựng","m² quy đổi",1100000],khac:["Vận chuyển, điện nước thi công, phát sinh","%",5]
-};
-const FILE=window.GIA_CUA_HANG||{};
-const shopDef=Object.assign({ten:"",dt:"",dc:""},FILE.shop||{});
-const base=k=>(FILE.gia&&FILE.gia[k]!=null)?+FILE.gia[k]:P[k][2];
-let user=store.get('gia')||{};
-const price=k=>user[k]!=null?user[k]:base(k);
-let shop=store.get('shop')||shopDef;
-
-/* ====== THÔNG SỐ KẾT CẤU ====== */
-const ADV=[
-["Lưới cột, chiều sâu",[["nx","Bước cột theo ngang (m)"],["ny","Bước cột theo dài (m)"],["sau","Sâu chôn móng (m)"]]],
-["Móng",[["mb","Rộng móng (m)"],["mh","Dày bản móng (m)"],["mphi","Thép bản móng Ø"],["ma","Khoảng cách thép (mm)"],["cocL","Chiều dài cọc / tim (m)"],["cocN","Số cọc / móng"]]],
-["Cột",[["cb","Cạnh b (mm)"],["ch","Cạnh h (mm)"],["cn","Số thép chủ"],["cphi","Ø thép chủ"],["cd","Ø đai"],["cs","Bước đai (mm)"]]],
-["Đà kiềng",[["kb","b (mm)"],["kh","h (mm)"],["kn","Số thép chủ"],["kphi","Ø thép chủ"],["kd","Ø đai"],["ks","Bước đai (mm)"]]],
-["Dầm mái / giằng",[["rb","b (mm)"],["rh","h (mm)"],["rn","Số thép chủ"],["rphi","Ø thép chủ"],["rd","Ø đai"],["rs","Bước đai (mm)"]]],
-["Dầm sàn, sàn (khi có đúc)",[["fb","Dầm b (mm)"],["fh","Dầm h (mm)"],["fn","Số thép chủ dầm"],["fphi","Ø thép chủ"],["st","Sàn dày (mm)"],["sphi","Ø thép sàn"],["sa","Bước thép sàn (mm)"]]]
-];
-const DIA=[6,8,10,12,14,16,18], KGM={6:.222,8:.395,10:.617,12:.888,14:1.208,16:1.578,18:1.998};
-const DKEY=['mphi','cphi','cd','kphi','kd','rphi','rd','fphi','sphi'];
-function auto(v){
- const two=v.tang>1, tl=v.kc==='tuong', y=v.dat==='yeu';
- let mb=v.mong==='bang'?(two?.9:.7):(two?1.2:1.0); if(y)mb+=.2;
- return {nx:v.W<=5.5?v.W:4,ny:4,sau:v.mong==='bang'?1.0:1.2,
- mb:+mb.toFixed(2),mh:two?.3:.25,mphi:two?12:10,ma:150,cocL:8,cocN:2,
- cb:200,ch:200,cn:4,cphi:two?16:(tl?10:12),cd:6,cs:150,
- kb:200,kh:tl?200:300,kn:4,kphi:two?14:12,kd:6,ks:150,
- rb:tl?100:200,rh:200,rn:4,rphi:tl?10:12,rd:6,rs:200,
- fb:200,fh:350,fn:4,fphi:16,st:100,sphi:8,sa:150};
-}
-$('adv').innerHTML=ADV.map(([t,f])=>`<details><summary>${t}</summary><div class="grid">`+f.map(([k,n])=>
- DKEY.includes(k)?`<label>${n}<select id="a_${k}"><option value="">Tự động</option>${DIA.map(d=>`<option value="${d}">Ø${d}</option>`).join('')}</select></label>`
- :`<label>${n}<input id="a_${k}" type="number" inputmode="decimal" min="0" step="any"></label>`).join('')+`</div></details>`).join('');
-
-/* ====== ĐỌC DỮ LIỆU ====== */
-const NUM={W:[3,20],L:[4,40],hien:[0,5],H:[2.7,5],tang:[1,2],pk:[0,3],pn:[0,10],pb:[0,2],pt:[0,2],wc:[0,6],nen:[0,2],mac:[200,250],hh:[0,20],tuong:[10,20],muc:[.85,1.35]};
-const FIELDS=['khach','diachi','W','L','hien','H','tang','pk','pn','pb','pt','wc','kieu','mai','mong','dat','nen','tuong','gach','tran','son','cua','muc','kc','mac','hh'];
-function read(){
- const v={};
- FIELDS.forEach(k=>{let x=$(k).value;if(NUM[k]){const[a,b]=NUM[k];let n=parseFloat(x);if(!isFinite(n))n=a;x=Math.min(b,Math.max(a,n));if('pk pn pb pt wc'.includes(k))x=Math.round(x);}v[k]=x;});
- const a=auto(v);
- for(const k in a){const e=$('a_'+k),n=parseFloat(e.value);e.options||(e.placeholder=a[k]);if(e.options)e.options[0].text=`Tự động (Ø${a[k]})`;if(n>0)a[k]=n;}
- a.nx=Math.max(2,a.nx);a.ny=Math.max(2,a.ny);['cs','ks','rs','ma','sa'].forEach(k=>a[k]=Math.max(50,a[k]));
- v.a=a;return v;
-}
-
-/* ====== TÍNH KHỐI LƯỢNG ====== */
-const SEC=[["mong","Móng và nền"],["kc","Khung kết cấu, sàn"],["xay","Xây, tô"],["mai","Mái"],["ht","Hoàn thiện: gạch, sơn, la phông"],["cua","Cửa đi, cửa sổ"],["dien","Điện"],["nuoc","Nước và thiết bị vệ sinh"],["cong","Nhân công, chi phí khác"]];
-function calc(v){
- const a=v.a,{W,L,H,hien}=v,tang=+v.tang,wc=v.wc;
- const A=W*L,Ah=W*hien,up=tang===2?A:tang===1.5?A*.4:0,floors=tang===2?2:1;
- const roofBT=v.mai==='bt'||v.mai==='btngoi';
- const items={};SEC.forEach(s=>items[s[0]]={});
- const add=(s,k,q)=>{if(q>0)items[s][k]=(items[s][k]||0)+q};
- const steel={};const st=(s,d,m)=>{steel[s]=steel[s]||{};steel[s][d]=(steel[s][d]||0)+m*KGM[d]*(1+v.hh/100)};
- const MIX=v.mac==250?[360,.46,.87]:[300,.48,.89];
- const bt=(s,m3)=>{add(s,'xm',m3*MIX[0]/50);add(s,'cv',m3*MIX[1]);add(s,'d12',m3*MIX[2])};
- const lot=(s,m3)=>{add(s,'xm',m3*200/50);add(s,'cv',m3*.53);add(s,'d46',m3*.94)};
- const vua=(s,m3)=>{add(s,'xm',m3*300/50);add(s,'cx',m3*1.12)};
- /* thanh dầm/cột: dài len, tiết diện b×h (mm) */
- const member=(s,len,b,h,n,phi,d,sp)=>{b/=1000;h/=1000;bt(s,len*b*h);st(s,phi,len*n*1.1);st(s,d,(len/(sp/1000))*(2*(b+h)-.1))};
-
- const nx=Math.ceil(W/a.nx-.01)+1, ny=Math.ceil(L/a.ny-.01)+1;
- const nCol=nx*ny+(hien>0?nx:0);
- const grid=nx*L+ny*W+(hien>0?W+nx*hien:0);
-
- /* Móng */
- let btMong=0,cfM=0;
- if(v.mong==='bang'){
-  const B=a.mb;btMong=grid*(B*a.mh*.9+.2*.4);cfM=grid*1.0;
-  lot('mong',grid*(B+.2)*.1);add('mong','dao',grid*(B+.3)*a.sau);
-  st('mong',a.mphi,(grid/(a.ma/1000))*(B+.1));st('mong',8,grid*4);
-  member('mong',0,200,400,4,14,6,200);
-  st('mong',14,grid*6*1.1);st('mong',6,(grid/.2)*1.1);
- }else{
-  const B=v.mong==='coc'?Math.max(.6,.6*(a.cocN-1)+.6):a.mb;
-  const Bw=v.mong==='coc'?.6:B, h=v.mong==='coc'?.5:a.mh;
-  btMong=nCol*B*Bw*h*.85;cfM=nCol*2*(B+Bw)*h;
-  lot('mong',nCol*(B+.2)*(Bw+.2)*.1);add('mong','dao',nCol*(B+.4)*(Bw+.4)*a.sau+grid*.3*.3);
-  st('mong',a.mphi,nCol*((Bw/(a.ma/1000)+1)*(B+.1)+(B/(a.ma/1000)+1)*(Bw+.1)));
-  if(v.mong==='cu')add('mong','cu',nCol*B*Bw*25);
-  if(v.mong==='coc'){const m=nCol*a.cocN*a.cocL;add('mong','coc',m);add('mong','epcoc',m)}
- }
- bt('mong',btMong);
- member('mong',nCol*(a.sau+v.nen),a.cb,a.ch,a.cn,a.cphi,a.cd,a.cs);
- member('mong',grid,a.kb,a.kh,a.kn,a.kphi,a.kd,a.ks);
- add('mong','cl',A*v.nen*1.2+Ah*v.nen*1.2);
- lot('mong',(A+Ah)*.08);
- /* bậc thềm, hầm tự hoại */
- add('mong','gt',W*v.nen*150);
- if(wc){add('mong','gt',1100);vua('mong',.7);bt('mong',.6);st('mong',8,60);add('mong','dao',8)}
-
- /* Khung */
- const colH=H*floors+(tang===1.5?0:0);
- member('kc',nx*ny*colH+(hien>0?nx*H:0),a.cb,a.ch,a.cn,a.cphi,a.cd,a.cs);
- member('kc',grid,a.rb,a.rh,a.rn,a.rphi,a.rd,a.rs);
- let cf=cfM+nCol*(colH+a.sau)*2*(a.cb+a.ch)/1000+grid*(a.kh*2)/1000+grid*(a.rh*2+a.rb)/1000;
- const slab=(area,beam)=>{
-  bt('kc',area*a.st/1000);
-  st('kc',a.sphi,area*2/(a.sa/1000)*1.4);
-  member('kc',beam,a.fb,a.fh,a.fn,a.fphi,6,150);cf+=area+beam*.6;
- };
- if(up)slab(up,grid*up/A);
- const ov=v.kieu==='thai'?.8:v.kieu==='nhat'?.7:v.kieu==='hop'?0:.3;
- const plan=(W+2*ov)*(L+hien+2*ov);
- if(roofBT)slab(v.mai==='bt'?A+Ah:plan,v.mai==='bt'?grid*.6:grid*.8);
- if(tang===2){bt('kc',1.4);st('kc',10,190);st('kc',14,60);add('kc','gt',500);cf+=12}
- add('kc','copha',cf);
-
- /* Cửa */
- const cs=v.pk*2+v.pn+v.pb+v.pt;           // cửa sổ 1.2×1.4
- const dPhong=v.pn+v.pt, aMain=Math.min(W*.55,2.8)*2.7, aD=dPhong*.9*2.2+1.98;
- const aS=cs*1.68, openA=aMain+aD+aS+wc*1.47;
- const cuaK=v.cua==='go'?'go_':v.cua;
- add('cua',cuaK,aMain+aD+aS);add('cua','cwc',wc);add('cua','khungbv',aS);
-
- /* Xây tô */
- const Ht=H*floors+(tang===1.5?0:0), peri=2*(W+L);
- const inner=(v.pn*5.5+wc*3.5+v.pt*3+v.pb*W*.5)*H;
- const pitched=!roofBT&&(v.kieu==='ong'||v.kieu==='thai');
- const gable=pitched?W*(W/2*(v.kieu==='thai'?.6:.15)):0;
- const para=v.kieu==='hop'?(2*L+W)*.8+W*1.2:v.mai==='bt'?peri*.6:0;
- const ext=Math.max(0,peri*Ht+gable+para-openA*.7);
- const inn=Math.max(0,inner-openA*.3);
- const w20=v.tuong==20?ext:0, w10=(v.tuong==20?0:ext)+inn;
- add('xay','go',(w10*58+w20*116)*1.03);
- vua('xay',w10*.017+w20*.045);
- const trIn=ext-gable-para+2*inn, trOut=ext+para, trBT=(up?up:0)+(v.mai==='bt'?A+Ah:0);
- const tr=Math.max(0,trIn)+trOut+trBT+nCol*H*.3;
- vua('xay',tr*.017);
-
- /* Mái */
- const deg={ong:10,thai:35,nhat:25,hop:6,bang:0}[v.kieu];
- if(v.mai==='bt'){
-  add('mai','ct',(A+Ah)*1.5);vua('mai',(A+Ah)*.03);
- }else{
-  const ang=(v.mai==='ton'?deg:Math.max(deg,25))*Math.PI/180;
-  const S=plan/Math.cos(ang)*(v.kieu==='thai'?1.1:1);
-  const ridge=(L+hien)*(v.kieu==='thai'||v.kieu==='nhat'?1.6:1);
-  if(v.mai==='ton'){
-   add('mai','ton',S*1.08);add('mai','xg',S/1.0*1.08/6);add('mai','keo',(ny*W/Math.cos(ang)*(v.kc==='tuong'?.6:1.1))/6);
-   add('mai','vit',S*5);add('mai','pk',ridge+2*W+(v.kieu==='hop'?L:0));
-  }else{
-   add('mai','ngoi',S*10*1.05);add('mai','noc',ridge*3.3);add('mai','pk',W*2);
-   if(v.mai==='ngoi'){add('mai','keo',S*.6/6);add('mai','xg',S*1.4/6);add('mai','lito',S*3.2*1.05/6);add('mai','vit',S*14)}
-   else{vua('mai',S*.025);add('mai','ct',S*1.2)}
-  }
- }
-
- /* Hoàn thiện */
- const floorA=A+Ah+up, wcF=wc*3.5, wcW=wc*(7.4*2.4-1.5), bep=v.pb*4;
- add('ht',v.gach,Math.max(0,floorA-wcF)*1.07);add('ht','gwn',wcF*1.07);add('ht','gop',(wcW+bep)*1.07);
- vua('ht',floorA*.03);add('ht','xm',floorA*1.5/50);add('ht','keog',(wcW+bep)*5/25);add('ht','ron',(floorA+wcW)*.2);
- add('ht','ct',wcF*3);
- if(v.son!=='no'){
-  const si=Math.max(0,trIn-wcW)+trBT, so=trOut;
-  if(v.son==='ba')add('ht','bot',(si+so)*1.2/40);
-  add('ht','lot',(si+so)/10/18);add('ht','snt',si/5/18);add('ht','sng',so/5/18);
- }
- const tranA=v.tran==='no'?0:(tang===2?(roofBT?0:A):(roofBT?0:A)-(up||0));
- if(tranA>0)add('ht',v.tran,tranA*1.05);
-
- /* Điện */
- const den=v.pk*6+v.pn*2+v.pb*3+v.pt*2+wc+(hien>0?3:1);
- const oc=v.pk*4+v.pn*3+v.pb*4+v.pt*2;
- const cta=v.pk*3+v.pn*2+v.pb*2+v.pt+wc*2+2;
- const quat=v.pk*2+v.pn+v.pb;
- add('dien','den',den);add('dien','oc',oc);add('dien','cta',cta);add('dien','mat',oc+Math.ceil(cta/2));add('dien','quat',quat);
- add('dien','cb',2+v.pn+v.pb+(wc?1:0));add('dien','tu',1);
- const fa=A+up;
- add('dien','d15',fa*2.2/100);add('dien','d25',fa*1.8/100);add('dien','d60',25);add('dien','ong',fa*1.6);
-
- /* Nước */
- if(wc){['cau','lava','sen','xit','guong','pheu'].forEach(k=>add('nuoc',k,wc));add('nuoc','phukien',wc)}
- add('nuoc','chau',v.pb);add('nuoc','bon',1);add('nuoc','pheu',1);
- add('nuoc','p21',(8+8*wc+4*v.pb)/4);add('nuoc','p27',(20+6*wc)/4);add('nuoc','p34',12/4);add('nuoc','p60',(8+4*wc+4*v.pb)/4);add('nuoc','p90',(L+8)/4);if(wc)add('nuoc','p114',(8+4*wc)/4);
-
- /* Thép → đơn vị bán */
- let kgAll=0;const steelSum={};
- for(const s in steel)for(const d in steel[s]){const kg=steel[s][d];kgAll+=kg;steelSum[d]=(steelSum[d]||0)+kg;add(s,'t'+d,d<10?kg:kg/(KGM[d]*11.7))}
- add('kc','kem',kgAll*.012);add('kc','dinh',(A+up)*.12);
-
- /* Nhân công */
- const kMong={don:.3,cu:.4,bang:.5,coc:.4}[v.mong];
- const kMai={ton:.2,ngoi:.4,btngoi:.8,bt:.5}[v.mai];
- const qd=A*(1+kMong+kMai)+up+Ah*.7;
- add('cong','nc',qd);
-
- /* Làm tròn và tính tiền */
- const secs=[];let sum=0;
- const coarse=['cv','cx','cl','d12','d46','dao'];
- for(const[id,name]of SEC){
-  const rows=[];let t=0;
-  for(const k in items[id]){
-   let q=items[id][k];
-   q=coarse.includes(k)?Math.ceil(q*10-1e-6)/10:Math.ceil(q-1e-6);
-   if(k==='go'||k==='gt')q=Math.ceil(q/100)*100;
-   const pr=price(k)*(P[k][3]?v.muc:1);
-   rows.push({k,n:P[k][0],u:P[k][1],q,pr,tt:q*pr});t+=q*pr;
-  }
-  rows.sort((x,y)=>Object.keys(P).indexOf(x.k)-Object.keys(P).indexOf(y.k));
-  secs.push({id,name,rows,t});sum+=t;
- }
- const other=sum*price('khac')/100;
- const c=secs[secs.length-1];c.rows.push({n:P.khac[0],u:'%',q:price('khac'),pr:null,tt:other});c.t+=other;sum+=other;
- /* tổng vật tư chính */
- const main=['xm','cv','cx','cl','d12','d46','go','gt','t6','t8','t10','t12','t14','t16','t18'].map(k=>{
-  let q=0;secs.forEach(s=>s.rows.forEach(r=>{if(r.k===k)q+=r.q}));return{k,n:P[k][0],u:P[k][1],q:Math.round(q*10)/10}}).filter(r=>r.q>0);
- return{secs,sum,main,A,Ah,up,floorSum:A+up,kgAll,nCol};
-}
-
-/* ====== HIỂN THỊ ====== */
-const nf=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:1});
-const money=x=>x>=1e9?nf(Math.round(x/1e7)/100)+' tỷ':nf(Math.round(x/1e6))+' triệu';
-const KIEU=()=>$('kieu').selectedOptions[0].text;
-let last=null;
-function show(){
- const v=read(),r=calc(v);last={v,r};
- const lo=r.sum*.9,hi=r.sum*1.1;
- let h=`<div class="total">${v.khach?'Gia chủ: '+esc(v.khach)+(v.diachi?' – '+esc(v.diachi):'')+'<br>':''}Chi phí dự kiến khoảng<b>${money(r.sum)}</b>dao động ${money(lo)} – ${money(hi)}</div>
- <div class="card"><h2>Ngôi nhà của bạn</h2>${esc(KIEU())}, ${nf(v.W)} × ${nf(v.L)} m, ${esc($('tang').selectedOptions[0].text.toLowerCase())}.<br>${v.pk} phòng khách, ${v.pn} phòng ngủ, ${v.pb} bếp, ${v.pt} phòng thờ, ${v.wc} vệ sinh.<br>${esc($('mong').selectedOptions[0].text)}; mái: ${esc($('mai').selectedOptions[0].text.toLowerCase())}.<br>Diện tích sàn ${nf(r.floorSum)} m², trung bình ${nf(Math.round(r.sum/r.floorSum/1e5)/10)} triệu/m².</div>
- <div class="row"><button class="btn" onclick="share()">Gửi Zalo</button><button class="btn alt" onclick="printAll()">In / PDF</button></div>
- <div class="card"><h2>Vật tư chính cần mua</h2><table><tr><th>Vật tư</th><th>Số lượng</th><th>Đơn vị</th></tr>${r.main.map(x=>`<tr><td>${x.n}</td><td><b>${nf(x.q)}</b></td><td>${x.u}</td></tr>`).join('')}</table><p class="hint">Tổng thép khoảng ${nf(Math.round(r.kgAll))} kg, ${r.nCol} cột.</p></div>`;
- h+=r.secs.map(s=>`<details><summary><span>${s.name}</span><span>${money(s.t)}</span></summary><div><table><tr><th>Hạng mục</th><th>Số lượng</th><th>Thành tiền</th></tr>${s.rows.map(x=>`<tr><td>${x.n}${x.pr!=null?`<small>${nf(Math.round(x.pr))} đ/${x.u}</small>`:''}</td><td>${nf(Math.round(x.q*10)/10)} ${x.pr!=null?x.u.split(' ')[0]:'%'}</td><td>${nf(Math.round(x.tt/1000)*1000)}</td></tr>`).join('')}</table></div></details>`).join('');
- h+=`<p class="hint">Đây là ước tính để tham khảo khi mới có ý định cất nhà, không phải báo giá hay dự toán thiết kế. Chưa gồm: xin phép, bản vẽ, tường rào, sân, nội thất, máy lạnh, máy nước nóng.</p>`;
- $('kq').innerHTML=h;
- $('shop').innerHTML=`<b>${esc(shop.ten)}</b><br>${esc(shop.dc)} ${shop.dt?'– ĐT: '+esc(shop.dt):''}<br>Ngày lập: ${new Date().toLocaleDateString('vi-VN')}`;
-}
-function printAll(){document.querySelectorAll('#kq details').forEach(d=>d.open=true);window.print()}
-async function share(){
- const{v,r}=last;
- const text=`${shop.ten||'Dự toán xây nhà'}\nNhà ${nf(v.W)}×${nf(v.L)} m – ${KIEU()}\nChi phí dự kiến: ${money(r.sum*.9)} – ${money(r.sum*1.1)}\n\nVật tư chính:\n${r.main.map(x=>`- ${x.n}: ${nf(x.q)} ${x.u}`).join('\n')}\n\n(Ước tính tham khảo)${shop.dt?'\nTư vấn miễn phí: '+shop.dt:''}`;
- try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text);alert('Đã chép. Mở Zalo rồi dán vào.')}catch(e){prompt('Chép nội dung:',text)}
-}
-function tab(i){document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',i===j));document.querySelectorAll('#nav button').forEach((b,j)=>b.classList.toggle('on',i===j));scrollTo(0,0)}
-function head(){$('hName').textContent=shop.ten||'Dự Toán Xây Nhà';$('hSub').textContent=shop.dt?'Tư vấn miễn phí: '+shop.dt:'Tư vấn miễn phí – ước tính vật tư và chi phí'}
-function drawPrices(){
- $('prices').innerHTML=Object.keys(P).map(k=>`<div class="price"><span>${P[k][0]} <small style="color:var(--m)">/${P[k][1]}</small></span><input data-k="${k}" type="number" inputmode="numeric" min="0" value="${price(k)}"></div>`).join('');
-}
-function info(){const v=read();$('dt').textContent=`Diện tích nhà ${nf(v.W*v.L)} m² (chưa tính hiên).`}
-
-$('nav').onclick=e=>{const t=e.target.dataset.t;if(t!=null){if(t==='3')show();tab(+t)}};
-$('run').onclick=()=>{show();tab(3)};
-$('kieu').onchange=()=>{$('mai').value={ong:'ton',thai:'ngoi',nhat:'ngoi',hop:'ton',bang:'bt'}[$('kieu').value];save()};
-function save(){const o={};document.querySelectorAll('#t0 input,#t0 select,#t1 input,#t1 select').forEach(e=>o[e.id]=e.value);store.set('nha',o);info()}
-['t0','t1'].forEach(id=>$(id).addEventListener('input',save));
-$('prices').addEventListener('input',e=>{const k=e.target.dataset.k,n=parseFloat(e.target.value);if(n>=0)user[k]=n;else delete user[k];store.set('gia',user)});
-[['sTen','ten'],['sDt','dt'],['sDc','dc']].forEach(([id,k])=>{$(id).value=shop[k]||'';$(id).oninput=()=>{shop[k]=$(id).value;store.set('shop',shop);head()}});
-$('rsGia').onclick=()=>{if(confirm('Xóa các giá đã sửa trên máy này?')){user={};store.del('gia');drawPrices()}};
-$('rsKC').onclick=()=>{document.querySelectorAll('#adv input,#adv select').forEach(e=>e.value='');save()};
-$('xuat').onclick=()=>{
- const gia={};Object.keys(P).forEach(k=>gia[k]=price(k));
- const url=URL.createObjectURL(new Blob(['window.GIA_CUA_HANG='+JSON.stringify({shop,gia},null,1)+';\n'],{type:'text/javascript'}));
- const a=document.createElement('a');a.href=url;a.download='gia.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-};
-const saved=store.get('nha');if(saved)for(const k in saved)if($(k))$(k).value=saved[k];
-drawPrices();head();info();
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');
-</script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
