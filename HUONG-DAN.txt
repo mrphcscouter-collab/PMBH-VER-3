@@ -1,0 +1,9 @@
+CÁCH ĐƯA LÊN GITHUB (dùng điện thoại hoặc máy tính)
+1. Tạo tài khoản github.com, bấm New repository, đặt tên (ví dụ: dutoan), chọn Public.
+2. Bấm "uploading an existing file", kéo thả TẤT CẢ file trong thư mục này (index.html, gia.js, sw.js, manifest.webmanifest, 3 file icon), bấm Commit.
+3. Vào Settings > Pages > Source: "Deploy from a branch" > Branch: main, thư mục / (root) > Save.
+4. Sau 1-2 phút có địa chỉ dạng https://tenban.github.io/dutoan/ . Gửi địa chỉ này cho khách.
+5. Khách mở trên điện thoại: Android (Chrome) chọn "Cài đặt ứng dụng"; iPhone (Safari) bấm Chia sẻ > "Thêm vào MH chính". Mở từ màn hình chính sẽ không có thanh địa chỉ và chạy được khi mất mạng.
+
+CẬP NHẬT GIÁ
+Mở phần mềm > mục "Đơn giá": nhập tên, số Zalo cửa hàng và sửa giá > "Tải file gia.js" > tải file đó lên GitHub ghi đè file cũ.
