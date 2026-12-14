@@ -21,3 +21,28 @@ Chế độ cửa hàng > Đơn giá > sửa xong bấm "Tải file gia.js" > t�
 
 E. HIỆU CHỈNH CHO SÁT THỰC TẾ
 Lấy một công trình thật đã biết khối lượng, nhập vào phần mềm, so với thực tế. Chênh bao nhiêu thì chỉnh "hệ số hiệu chỉnh" (thép, bê tông, gạch xây, nhân công), rồi tải lại gia.js. Hệ số áp dụng cho mọi khách.
+
+TÙY CHỌN CHI TIẾT (bản 3)
+Ở trang "Nhà của bạn", phần "Tùy chọn chi tiết" có 9 nhóm, không bắt buộc điền:
+mặt bằng chữ L, hiên sau, gác, ban công; phòng ăn, kho; số cửa sổ, cửa phòng, cỡ cửa, vách kính;
+gạch AAC, tường ngăn, tôn xốp, độ dốc mái; ốp gạch WC, bếp, mặt tiền; mức trang bị riêng cho gạch, sơn, cửa, thiết bị vệ sinh, điện;
+máy lạnh, nước nóng, bồn, bơm, lọc phèn, bể tự hoại, giếng; sân, tường rào, cổng;
+thợ khoán hay nhà thầu, bản vẽ, giấy phép, giám sát, dự phòng.
+Bỏ trống thì phần mềm dùng mức thông thường, kết quả giống bản trước.
+Khi sửa file, nhớ tải lên cả app.js, engine.js, index.html, sw.js để điện thoại nhận bản mới.
+
+NỀN TẦNG TRỆT
+Nhóm "Nền tầng trệt" cho chọn: (1) đầm cát, bê tông lót đá 4x6 (chỉnh dày lớp lót, mặc định 8 cm), cán hồ, lát gạch;
+hoặc (2) đổ sàn bê tông cốt thép (chỉnh dày sàn, số lớp thép 1 hoặc 2, thép Ø6, Ø8, Ø10 và bước thép).
+Mặc định sàn bê tông cốt thép: dày 10 cm, 2 lớp Ø6 a150. Kiểu hay dùng khác: 2 lớp Ø8 a200.
+
+VẼ MẶT BẰNG (bản 4, tính năng nâng cao)
+Ở trang "Nhà của bạn", kéo xuống thẻ "Vẽ mặt bằng nhà (nâng cao)", bấm "Mở công cụ vẽ mặt bằng".
+1. Bấm "Khung nhà" để tạo nhanh tường bao theo kích thước đã nhập (hoặc chạm "Tường" và tự vẽ).
+2. "Tường": chạm điểm đầu rồi điểm cuối. Chọn dày 10 hoặc 20. Tường tự thẳng ngang hoặc đứng. Chạm "Dừng nối tường" để kết thúc một đoạn.
+3. "Cửa": chọn loại (cửa chính, cửa phòng, cửa sổ, cửa hậu, cửa vệ sinh), chọn cỡ hoặc nhập rộng, cao, rồi chạm vào tường.
+4. "Phòng": chọn loại phòng rồi chạm vào giữa phòng đã có tường kín. Phần mềm tự đo diện tích.
+5. "Xóa": chạm vào tường, cửa hoặc tên phòng. "Lùi" để hoàn tác. "+", "-", "Vừa" để phóng to, thu nhỏ.
+Bấm "Xong" để dùng. Phần mềm tự cập nhật kích thước nhà, số phòng, chiều dài tường 10 và 20, số cửa và kích thước, gạch lát theo diện tích thật, ốp tường vệ sinh theo chu vi thật.
+Nếu bản vẽ chưa khép kín thì phần mềm báo và tính tự động như cũ. Nhà có lầu: coi tầng lầu giống tầng trệt.
+Có thể tắt bản vẽ bất cứ lúc nào ở thẻ đó. Khi đưa lên GitHub nhớ tải thêm file plan.js.
